@@ -1,0 +1,11 @@
+{
+  "name": "U-Pass",
+  "version": "1.0.0",
+  "description": "U-Pass admin prototype",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js"
+  },
+  "private": true
+}

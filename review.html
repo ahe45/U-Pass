@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>자격평가 평가페이지</title>
+  <link rel="stylesheet" href="./src/styles/app.css" />
+</head>
+<body class="review-page-body" data-auth-role="reviewer">
+  <header class="review-page-header">
+    <div class="review-page-brand">
+      <div class="review-page-brand-mark">UP</div>
+      <div class="review-page-brand-copy">
+        <strong>자격평가시스템</strong>
+        <span>평가위원 심사화면</span>
+      </div>
+    </div>
+    <div class="review-page-header-actions">
+      <div class="review-page-time-card">
+        <span>현재 시각</span>
+        <strong id="reviewCurrentTime">-</strong>
+      </div>
+      <button
+        type="button"
+        class="mini-btn topbar-icon-btn review-header-icon-btn"
+        id="reviewCalculatorOpenButton"
+        aria-label="계산기 열기"
+      >
+        <span class="review-calc-icon" aria-hidden="true"></span>
+      </button>
+      <button
+        type="button"
+        class="mini-btn topbar-icon-btn review-header-icon-btn"
+        id="reviewMessageOpenButton"
+        aria-label="관리자 메시지 열기"
+      >
+        <span class="topbar-message-icon" aria-hidden="true"></span>
+        <span class="topbar-message-count hidden" id="reviewMessageUnreadCount">0</span>
+      </button>
+      <div class="review-page-user-card">
+        <span data-session-user-role>평가위원</span>
+        <strong data-session-user-name data-session-user-name-format="with-id">-</strong>
+      </div>
+      <button type="button" class="mini-btn topbar-logout-btn review-header-logout-btn" data-logout>로그아웃</button>
+    </div>
+  </header>
+
+  <main class="review-page-shell">
+    <section class="review-page-layout">
+      <aside class="review-page-sidebar">
+        <article class="surface-card">
+          <div class="surface-head compact-head">
+            <div>
+              <h3>배정 목록</h3>
+            </div>
+          </div>
+          <div class="surface-body">
+            <div class="review-assignment-toolbar">
+              <div class="review-assignment-filters">
+                <label class="review-page-field review-assignment-filter">
+                  <select id="reviewTrackFilter" aria-label="전형 필터"></select>
+                </label>
+                <label class="review-page-field review-assignment-filter">
+                  <select id="reviewMajorFilter" aria-label="모집단위 필터"></select>
+                </label>
+              </div>
+            </div>
+            <div class="status-detail-summary review-page-summary-cards" id="reviewerSummaryCards"></div>
+            <div class="data-table review-page-assignment-grid table-tools-disabled" id="reviewAssignmentList"></div>
+          </div>
+        </article>
+      </aside>
+
+      <section class="review-page-main">
+        <article class="surface-card">
+          <div class="surface-head compact-head review-applicant-head">
+            <div class="status-detail-summary review-applicant-head-summary" id="reviewApplicantSummary"></div>
+          </div>
+          <div class="surface-body review-page-main-body">
+            <div class="review-page-tab-row">
+              <div class="review-page-tabs" id="reviewPageTabs"></div>
+              <div class="review-page-tab-actions">
+                <button type="button" class="mini-btn" id="reviewDocumentViewerOpenButton">제출서류 보기</button>
+              </div>
+            </div>
+            <div id="reviewPageContent"></div>
+          </div>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <div class="app-modal hidden" id="reviewMessageModal" aria-hidden="true">
+    <div class="app-modal-backdrop" data-close-review-message></div>
+    <div class="app-modal-dialog review-message-dialog" role="dialog" aria-modal="true" aria-labelledby="reviewMessageModalTitle">
+      <div class="app-modal-head">
+        <div class="modal-head-row">
+          <div class="modal-title-row">
+            <h2 id="reviewMessageModalTitle">관리자 1:1 메시지</h2>
+            <p>운영 관리자와 메시지를 주고받고, 필요하면 지원자를 지정해 문의할 수 있습니다.</p>
+          </div>
+          <div class="modal-head-actions review-message-head-actions">
+            <div class="review-message-head-meta" id="reviewMessageModalMeta"></div>
+            <button type="button" class="mini-btn subtle review-message-close" data-close-review-message aria-label="메시지 닫기">x</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="app-modal-body review-message-modal-body">
+        <div class="review-message-modal-layout">
+          <div class="review-message-modal-side">
+            <div class="status-detail-summary review-message-modal-summary" id="reviewMessageModalSummary"></div>
+            <form class="message-composer review-message-modal-composer" id="reviewMessageModalForm">
+              <div class="message-form-grid">
+                <label class="message-field">
+                  <span>지원자 지정</span>
+                  <select id="reviewMessageApplicantSelect" name="messageApplicant"></select>
+                </label>
+              </div>
+              <label class="message-field">
+                <span>메시지 내용</span>
+                <textarea
+                  id="reviewMessageModalInput"
+                  name="messageContent"
+                  rows="5"
+                  placeholder="예: 김지원 지원자의 보호자 재직증명서 원본 확인이 필요합니다."
+                ></textarea>
+              </label>
+              <div class="message-composer-foot review-message-foot">
+                <button type="submit" class="mini-btn primary">보내기</button>
+              </div>
+            </form>
+          </div>
+          <div class="message-feed review-message-feed review-message-modal-feed" id="reviewMessageModalFeed"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="review-floating-panel hidden" id="reviewCalculatorPanel" aria-hidden="true" aria-labelledby="reviewCalculatorTitle" tabindex="-1">
+    <div class="review-floating-panel-head" id="reviewCalculatorDragHandle">
+      <div class="review-floating-panel-title">
+        <h2 id="reviewCalculatorTitle">계산기</h2>
+      </div>
+      <button type="button" class="mini-btn subtle review-floating-close" data-close-review-calculator aria-label="계산기 닫기">x</button>
+    </div>
+
+    <div class="review-floating-panel-body">
+      <div class="review-calculator-body">
+        <div class="review-calculator-display-wrap">
+          <span class="review-calculator-label">수식</span>
+          <strong class="review-calculator-display" id="reviewCalculatorDisplay">0</strong>
+        </div>
+        <div class="review-calculator-grid">
+          <button type="button" class="mini-btn subtle" data-review-calc-action="clear">AC</button>
+          <button type="button" class="mini-btn subtle" data-review-calc-action="backspace">DEL</button>
+          <button type="button" class="mini-btn subtle" data-review-calc-value="(">(</button>
+          <button type="button" class="mini-btn subtle" data-review-calc-value=")">)</button>
+          <button type="button" class="mini-btn" data-review-calc-value="7">7</button>
+          <button type="button" class="mini-btn" data-review-calc-value="8">8</button>
+          <button type="button" class="mini-btn" data-review-calc-value="9">9</button>
+          <button type="button" class="mini-btn subtle" data-review-calc-value="/">/</button>
+          <button type="button" class="mini-btn" data-review-calc-value="4">4</button>
+          <button type="button" class="mini-btn" data-review-calc-value="5">5</button>
+          <button type="button" class="mini-btn" data-review-calc-value="6">6</button>
+          <button type="button" class="mini-btn subtle" data-review-calc-value="*">*</button>
+          <button type="button" class="mini-btn" data-review-calc-value="1">1</button>
+          <button type="button" class="mini-btn" data-review-calc-value="2">2</button>
+          <button type="button" class="mini-btn" data-review-calc-value="3">3</button>
+          <button type="button" class="mini-btn subtle" data-review-calc-value="-">-</button>
+          <button type="button" class="mini-btn" data-review-calc-value="0">0</button>
+          <button type="button" class="mini-btn" data-review-calc-value=".">.</button>
+          <button type="button" class="mini-btn primary" data-review-calc-action="equals">=</button>
+          <button type="button" class="mini-btn subtle" data-review-calc-value="+">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="review-floating-panel-resizer" id="reviewCalculatorResizer" aria-hidden="true"></div>
+  </section>
+
+  <script src="./src/scripts/app-state.js"></script>
+  <script src="./src/scripts/messaging.js"></script>
+  <script src="./src/scripts/auth.js"></script>
+  <script src="./src/scripts/review.js"></script>
+</body>
+</html>

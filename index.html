@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>자격평가시스템 로그인</title>
+  <link rel="stylesheet" href="./src/styles/app.css" />
+</head>
+<body class="login-page-body" data-redirect-if-auth="true">
+  <main class="login-page-shell">
+    <section class="login-page-stage login-preview-stage">
+      <div class="login-preview-notice login-page-notice">
+        <div class="login-preview-notice-head">
+          <strong>공지사항</strong>
+          <span>관리자 페이지의 공지사항 설정과 연동됩니다.</span>
+        </div>
+        <div id="loginNoticeContent" class="login-preview-notice-content">
+          <p><span style="display:inline-flex;padding:3px 8px;border-radius:6px;background:#2f63c8;color:#fff;font-weight:800;">계정 안내</span></p>
+          <p><strong>ID : 성명</strong></p>
+          <p><strong>PW : 1111(기본 비밀번호)</strong></p>
+        </div>
+        <div class="login-page-guide">
+          <div class="login-page-guide-head">
+            <strong>로그인 계정 예시</strong>
+            <span>카드를 누르면 입력창에 자동 반영됩니다.</span>
+          </div>
+          <div class="login-page-account-list" id="loginAccountList"></div>
+        </div>
+      </div>
+
+      <div class="login-preview-panel login-page-panel">
+        <div class="login-preview-panel-brand-row">
+          <div class="login-preview-brand login-preview-panel-brand">
+            <div class="sidebar-brand-mark login-preview-brand-mark">UP</div>
+            <div class="sidebar-brand-copy login-preview-brand-copy">
+              <strong>자격평가시스템</strong>
+              <span class="login-page-panel-subtitle">관리자 콘솔과 평가위원 심사화면을 하나의 로그인 페이지에서 분기합니다.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="login-preview-panel-inner">
+          <form class="login-preview-panel-form login-page-form" id="loginForm">
+            <div class="login-page-form-head">
+              <h1>로그인</h1>
+              <p>관리자 계정은 운영 콘솔로, 평가위원 계정은 평가페이지로 이동합니다.</p>
+            </div>
+
+            <label class="login-preview-field">
+              <span>아이디</span>
+              <input type="text" id="loginIdInput" name="loginId" autocomplete="username" placeholder="admin 또는 평가위원 ID" required />
+            </label>
+
+            <label class="login-preview-field">
+              <span>비밀번호</span>
+              <input type="password" id="loginPasswordInput" name="loginPassword" autocomplete="current-password" placeholder="기본 비밀번호 1111" required />
+            </label>
+
+            <div class="login-page-helper-row">
+              <span>관리자 계정: admin / 1111</span>
+              <span>평가위원 계정: 등록된 ID / 1111</span>
+            </div>
+
+            <div class="login-page-status" id="loginStatus" hidden></div>
+
+            <button type="submit" class="login-preview-submit login-page-submit">로그인</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./src/scripts/app-state.js"></script>
+  <script src="./src/scripts/auth.js"></script>
+  <script src="./src/scripts/login.js"></script>
+</body>
+</html>

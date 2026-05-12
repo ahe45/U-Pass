@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>평가위원 심사화면 프리뷰</title>
+  <link rel="stylesheet" href="../src/styles/app.css" />
+</head>
+<body class="review-page-body reviewer-preview-body">
+  <main class="review-page-shell reviewer-preview-shell">
+    <header class="review-page-header reviewer-preview-header">
+      <div class="review-page-brand">
+        <div class="review-page-brand-mark">UP</div>
+        <div class="review-page-brand-copy">
+          <strong>평가위원 심사화면 프리뷰</strong>
+          <span id="reviewerPreviewGeneratedAt">실제 심사 데이터 기반 프리뷰</span>
+        </div>
+      </div>
+      <div class="reviewer-preview-header-meta">
+        <span class="review-pill info" id="reviewerPreviewStagePill">1단계</span>
+        <div class="review-page-user-card">
+          <span>평가위원</span>
+          <strong id="reviewerPreviewReviewerName">-</strong>
+          <small id="reviewerPreviewReviewerMeta"></small>
+        </div>
+      </div>
+    </header>
+
+    <section class="review-page-layout reviewer-preview-layout">
+      <aside class="review-page-sidebar">
+        <article class="surface-card">
+          <div class="surface-head compact-head">
+            <div>
+              <h3>배정 지원자</h3>
+              <p>현재 단계에서 해당 평가위원에게 보이는 심사 목록입니다.</p>
+            </div>
+          </div>
+          <div class="surface-body">
+            <div class="status-detail-summary review-page-summary-cards" id="reviewerPreviewSummary"></div>
+            <div class="review-page-assignment-list" id="reviewerPreviewApplicantList"></div>
+          </div>
+        </article>
+      </aside>
+
+      <section class="review-page-main">
+        <article class="surface-card">
+          <div class="surface-head compact-head">
+            <div>
+              <h3 id="reviewerPreviewApplicantTitle">지원자를 선택해 주세요.</h3>
+              <p id="reviewerPreviewApplicantDescription">좌측 목록에서 지원자를 선택하면 심사화면 프리뷰가 표시됩니다.</p>
+            </div>
+            <div class="inline-actions" id="reviewerPreviewHeaderActions"></div>
+          </div>
+          <div class="surface-body review-page-main-body">
+            <div class="status-detail-summary" id="reviewerPreviewApplicantSummary"></div>
+            <div class="review-page-tabs" id="reviewerPreviewTabs"></div>
+            <div id="reviewerPreviewContent"></div>
+          </div>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <script src="../src/scripts/reviewer-preview.js"></script>
+</body>
+</html>

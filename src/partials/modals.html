@@ -1,0 +1,599 @@
+<div class="app-modal hidden" id="applicantUploadModal" aria-hidden="true">
+  <div class="app-modal-backdrop" data-close-applicant-upload></div>
+  <div class="app-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="applicantUploadTitle">
+    <div class="app-modal-head">
+      <div class="modal-title-row">
+        <h2 id="applicantUploadTitle">엑셀 데이터 업로드</h2>
+        <p>업로드 방식에 따라 선택한 엑셀 파일을 업로드합니다.</p>
+      </div>
+    </div>
+
+    <div class="app-modal-body">
+      <div class="upload-mode-row">
+        <strong>업로드 방식</strong>
+        <label class="radio-card">
+          <input type="radio" name="uploadMode" value="new" checked />
+          <span>신규</span>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="uploadMode" value="append" />
+          <span>추가</span>
+        </label>
+        <div class="help-tooltip-wrap">
+          <button type="button" class="help-badge" id="applicantUploadHelpButton" aria-label="업로드 도움말" aria-expanded="false">?</button>
+          <div class="help-tooltip hidden" id="applicantUploadHelpTooltip" role="tooltip">
+            <strong>[신규]</strong>
+            <p>기존 지원자 데이터를 모두 삭제한 후 업로드한 파일의 지원자 데이터가 저장 됩니다.</p>
+            <strong>[추가]</strong>
+            <p>기존 지원자 데이터를 유지하고 업로드한 파일의 지원자 데이터가 추가로 저장 됩니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="template-row">
+        <a class="mini-btn" href="./src/assets/applicant-upload-template.xlsx" download="지원자_업로드_양식.xlsx">엑셀 데이터 양식 다운로드</a>
+        <span>지원자 기본정보, 재학 이력, 보호자 근무 이력, 연락처까지 포함한 업로드 양식입니다.</span>
+      </div>
+
+      <div class="file-picker-row">
+        <input type="file" id="applicantUploadInput" class="file-input" accept=".xlsx,.xls" />
+        <button type="button" class="file-trigger" data-trigger-applicant-upload>파일 선택</button>
+        <span class="file-name" id="applicantUploadFileName">선택된 파일이 없습니다.</span>
+      </div>
+    </div>
+
+    <div class="app-modal-foot">
+      <button type="button" class="mini-btn modal-close-btn" data-close-applicant-upload>닫기</button>
+      <button type="button" class="mini-btn primary modal-submit-btn" id="applicantUploadSubmit">업로드</button>
+    </div>
+  </div>
+</div>
+
+<div class="app-modal hidden" id="reviewerUploadModal" aria-hidden="true">
+  <div class="app-modal-backdrop" data-close-reviewer-upload></div>
+  <div class="app-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="reviewerUploadTitle">
+    <div class="app-modal-head">
+      <div class="modal-title-row">
+        <h2 id="reviewerUploadTitle">엑셀 데이터 업로드</h2>
+        <p>업로드 방식에 따라 선택한 엑셀 파일을 업로드합니다.</p>
+      </div>
+    </div>
+
+    <div class="app-modal-body">
+      <div class="upload-mode-row">
+        <strong>업로드 방식</strong>
+        <label class="radio-card">
+          <input type="radio" name="reviewerUploadMode" value="new" checked />
+          <span>신규</span>
+        </label>
+        <label class="radio-card">
+          <input type="radio" name="reviewerUploadMode" value="append" />
+          <span>추가</span>
+        </label>
+        <div class="help-tooltip-wrap">
+          <button type="button" class="help-badge" id="reviewerUploadHelpButton" aria-label="업로드 도움말" aria-expanded="false">?</button>
+          <div class="help-tooltip hidden" id="reviewerUploadHelpTooltip" role="tooltip">
+            <strong>[신규]</strong>
+            <p>기존 평가위원 데이터를 모두 삭제한 후 업로드한 파일의 평가위원 데이터가 저장 됩니다.</p>
+            <strong>[추가]</strong>
+            <p>기존 평가위원 데이터를 유지하고 업로드한 파일의 평가위원 데이터가 추가로 저장 됩니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="template-row">
+        <a class="mini-btn" href="./src/assets/reviewer-upload-template.csv" download="평가위원_업로드_양식.csv">엑셀 데이터 양식 다운로드</a>
+        <span>평가위원ID, 성명, 소속 컬럼 순서로 작성합니다.</span>
+      </div>
+
+      <div class="file-picker-row">
+        <input type="file" id="reviewerUploadInput" class="file-input" accept=".xlsx,.xls,.csv" />
+        <button type="button" class="file-trigger" data-trigger-reviewer-upload>파일 선택</button>
+        <span class="file-name" id="reviewerUploadFileName">선택된 파일이 없습니다.</span>
+      </div>
+    </div>
+
+    <div class="app-modal-foot">
+      <button type="button" class="mini-btn modal-close-btn" data-close-reviewer-upload>닫기</button>
+      <button type="button" class="mini-btn primary modal-submit-btn" id="reviewerUploadSubmit">업로드</button>
+    </div>
+  </div>
+</div>
+
+<div class="app-modal hidden" id="assignmentEvaluatorSettingsModal" aria-hidden="true">
+  <div class="app-modal-backdrop" data-close-assignment-evaluator-settings></div>
+  <div
+    class="app-modal-dialog assignment-evaluator-settings-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="assignmentEvaluatorSettingsTitle"
+  >
+    <div class="app-modal-head">
+      <div class="modal-title-row">
+        <h2 id="assignmentEvaluatorSettingsTitle">평가 조 설정</h2>
+        <p>지원자별 평가에 참여할 평가위원 수를 설정하면 평가자 컬럼 구성이 함께 변경됩니다.</p>
+      </div>
+    </div>
+
+    <div class="app-modal-body submission-settings-body assignment-evaluator-settings-body">
+      <div class="assignment-evaluator-count-card">
+        <strong>평가위원 수</strong>
+        <div class="assignment-evaluator-stepper">
+          <button type="button" class="mini-btn" id="assignmentEvaluatorDecrease">-</button>
+          <div class="assignment-evaluator-count-value" id="assignmentEvaluatorCountValue">3</div>
+          <button type="button" class="mini-btn" id="assignmentEvaluatorIncrease">+</button>
+        </div>
+      </div>
+      <div class="assignment-evaluator-preview-card">
+        <div class="submission-settings-toolbar">
+          <strong>생성 컬럼 미리보기</strong>
+        </div>
+        <div class="assignment-evaluator-preview-list" id="assignmentEvaluatorPreviewList"></div>
+      </div>
+    </div>
+
+    <div class="app-modal-foot">
+      <button type="button" class="mini-btn modal-close-btn" data-close-assignment-evaluator-settings>닫기</button>
+      <button type="button" class="mini-btn primary modal-submit-btn" id="assignmentEvaluatorSettingsSubmit">저장</button>
+    </div>
+  </div>
+</div>
+
+<div class="app-modal hidden" id="submissionSettingsModal" aria-hidden="true">
+  <div class="app-modal-backdrop" data-close-submission-settings></div>
+  <div
+    class="app-modal-dialog submission-settings-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="submissionSettingsTitle"
+  >
+    <div class="app-modal-head">
+      <div class="modal-title-row">
+        <h2 id="submissionSettingsTitle">제출서류 설정</h2>
+        <p>그리드 우측에 표시할 서류 종류를 추가하고 순서를 조정합니다.</p>
+      </div>
+    </div>
+
+    <div class="app-modal-body submission-settings-body">
+      <div class="submission-settings-toolbar">
+        <strong>서류 종류</strong>
+        <button type="button" class="mini-btn" data-add-submission-doc-type>서류 추가</button>
+      </div>
+      <div class="submission-settings-list" id="submissionDocTypeCards"></div>
+    </div>
+
+    <div class="app-modal-foot">
+      <button type="button" class="mini-btn modal-close-btn" data-close-submission-settings>닫기</button>
+      <button type="button" class="mini-btn primary modal-submit-btn" id="submissionDocTypeSubmit">저장</button>
+    </div>
+  </div>
+</div>
+
+  <div class="app-modal hidden" id="submissionUploadModal" aria-hidden="true">
+    <div class="app-modal-backdrop" data-close-submission-upload></div>
+    <div
+      class="app-modal-dialog submission-upload-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="submissionUploadTitle"
+  >
+    <div class="app-modal-head">
+      <div class="modal-title-row">
+        <h2 id="submissionUploadTitle">제출서류 업로드</h2>
+        <p>zip 파일 안의 PDF 파일명을 기준으로 지원자별 제출서류 등록 여부를 반영합니다.</p>
+      </div>
+    </div>
+
+    <div class="app-modal-body submission-upload-body">
+      <div class="submission-upload-guide">
+        <article class="submission-guide-card">
+          <strong>업로드 형식</strong>
+          <span>zip 파일로 묶인 PDF 배치를 업로드합니다.</span>
+        </article>
+        <article class="submission-guide-card">
+          <strong>파일명 규칙</strong>
+          <span>`수험번호_서류명.pdf` 형식으로 작성합니다.</span>
+        </article>
+        <article class="submission-guide-card">
+          <strong>등록 결과</strong>
+          <span>그리드에는 서류 종류별 등록 여부가 Y/N으로 표시됩니다.</span>
+        </article>
+      </div>
+
+      <div class="file-picker-row">
+        <input type="file" id="submissionUploadInput" class="file-input" accept=".zip" />
+        <button type="button" class="file-trigger" data-trigger-submission-upload>zip 파일 선택</button>
+        <span class="file-name" id="submissionUploadFileName">선택된 파일이 없습니다.</span>
+      </div>
+    </div>
+
+    <div class="app-modal-foot">
+      <button type="button" class="mini-btn modal-close-btn" data-close-submission-upload>닫기</button>
+      <button type="button" class="mini-btn primary modal-submit-btn" id="submissionUploadSubmit">업로드</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-modal hidden" id="additionalSubmissionUploadModal" aria-hidden="true">
+    <div class="app-modal-backdrop" data-close-additional-submission-upload></div>
+    <div
+      class="app-modal-dialog submission-upload-dialog additional-upload-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="additionalSubmissionUploadTitle"
+    >
+      <div class="app-modal-head">
+        <div class="modal-title-row">
+          <h2 id="additionalSubmissionUploadTitle">추가서류 업로드</h2>
+          <p>ZIP 내부의 `수험번호_추가서류.pdf` 파일명을 기준으로 기존 추가서류 번호를 이어서 저장합니다.</p>
+        </div>
+      </div>
+
+      <div class="app-modal-body submission-upload-body additional-upload-body">
+        <div class="submission-upload-guide">
+          <article class="submission-guide-card">
+            <strong>업로드 형식</strong>
+            <span>zip 파일로 묶인 PDF 배치를 업로드합니다.</span>
+          </article>
+          <article class="submission-guide-card">
+            <strong>파일명 규칙</strong>
+            <span>`수험번호_추가서류.pdf` 형식의 PDF만 처리합니다.</span>
+          </article>
+          <article class="submission-guide-card">
+            <strong>저장 규칙</strong>
+            <span>기존 추가서류를 확인해 `추가서류1`, `추가서류2`처럼 자동 번호를 붙여 저장합니다.</span>
+          </article>
+        </div>
+
+        <div class="file-picker-row">
+          <input type="file" id="additionalSubmissionUploadInput" class="file-input" accept=".zip" />
+          <button type="button" class="file-trigger" data-trigger-additional-submission-upload>zip 파일 선택</button>
+          <span class="file-name" id="additionalSubmissionUploadFileName">선택된 파일이 없습니다.</span>
+        </div>
+
+        <section class="upload-result-panel">
+          <div class="upload-result-head">
+            <strong>등록 결과</strong>
+            <span id="additionalSubmissionUploadSummary">ZIP 업로드 후 변경된 파일명을 여기서 확인합니다.</span>
+          </div>
+          <div class="upload-result-list" id="additionalSubmissionUploadResults">
+            <div class="upload-result-empty">아직 처리된 추가서류 업로드가 없습니다.</div>
+          </div>
+        </section>
+      </div>
+
+      <div class="app-modal-foot">
+        <button type="button" class="mini-btn modal-close-btn" data-close-additional-submission-upload>닫기</button>
+        <button type="button" class="mini-btn primary modal-submit-btn" id="additionalSubmissionUploadSubmit">업로드</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-modal hidden" id="immigrationReviewModal" aria-hidden="true">
+    <div class="app-modal-backdrop" data-close-immigration-review></div>
+    <div class="app-modal-dialog review-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="immigrationReviewTitle">
+    <div class="app-modal-head">
+      <div class="modal-title-row">
+        <h2 id="immigrationReviewTitle">출입국 데이터 검증</h2>
+        <p>출입국 날짜 기준으로 검토가 필요한 사례를 확인하고 상세 이력을 바로 수정합니다.</p>
+      </div>
+    </div>
+
+    <div class="app-modal-body review-modal-body">
+      <div class="review-workspace">
+        <aside class="review-case-list" id="immigrationReviewCaseList"></aside>
+        <section class="review-case-detail" id="immigrationReviewCaseDetail"></section>
+      </div>
+    </div>
+
+    <div class="app-modal-foot">
+      <button type="button" class="mini-btn modal-submit-btn primary" data-close-immigration-review>닫기</button>
+    </div>
+    </div>
+  </div>
+
+<div class="app-modal hidden" id="assignmentLoadModal" aria-hidden="true">
+  <div class="app-modal-backdrop" data-close-assignment-load></div>
+  <div class="app-modal-dialog assignment-load-dialog" role="dialog" aria-modal="true" aria-labelledby="assignmentLoadTitle">
+    <div class="app-modal-head">
+      <div class="modal-title-row">
+        <h2 id="assignmentLoadTitle">이전 단계 데이터 불러오기</h2>
+        <p id="assignmentLoadDescription">이전 단계 평가 결과를 기준으로 현재 단계에 불러올 지원자를 선택합니다.</p>
+      </div>
+    </div>
+
+    <div class="app-modal-body assignment-load-body">
+      <div class="assignment-load-summary" id="assignmentLoadSummary"></div>
+
+      <div class="assignment-load-shell">
+        <aside class="assignment-load-filter-panel">
+          <section class="assignment-load-section">
+            <div class="assignment-load-section-head">
+              <h3>불러오기 기준</h3>
+              <p>체크한 평가 결과 조건에 맞는 지원자를 자동 선택합니다.</p>
+            </div>
+
+            <label class="assignment-filter-card">
+              <input type="checkbox" data-assignment-load-filter="resultMismatch" />
+              <div class="assignment-filter-copy">
+                <strong>평가 결과 불일치</strong>
+              </div>
+              <span class="assignment-filter-count" id="assignmentLoadMismatchCount">0건</span>
+            </label>
+
+            <label class="assignment-filter-card">
+              <input type="checkbox" data-assignment-load-filter="needsRecheck" />
+              <div class="assignment-filter-copy">
+                <strong>재검토 필요</strong>
+              </div>
+              <span class="assignment-filter-count" id="assignmentLoadRecheckCount">0건</span>
+            </label>
+          </section>
+
+          <section class="assignment-load-section">
+            <div class="assignment-load-section-head">
+              <h3>개별 지원자 불러오기</h3>
+              <p>수험번호 또는 이름으로 검색하고 목록에서 직접 선택합니다.</p>
+            </div>
+
+            <label class="assignment-search-field">
+              <span>검색</span>
+              <div class="assignment-search-input-wrap">
+                <input
+                  type="text"
+                  id="assignmentLoadSearchInput"
+                  placeholder="수험번호 또는 이름 검색"
+                  autocomplete="off"
+                />
+                <button type="button" class="assignment-search-clear" id="assignmentLoadSearchClear" aria-label="검색어 삭제">
+                  x
+                </button>
+              </div>
+            </label>
+
+            <p class="assignment-load-help">
+              검색은 목록만 좁히고, 불일치/재검토 체크는 해당 지원자 체크박스만 자동 선택합니다.
+            </p>
+          </section>
+        </aside>
+
+        <section class="assignment-load-list-panel">
+          <div class="assignment-load-list-head">
+            <strong id="assignmentLoadListTitle">지원자 목록</strong>
+            <span id="assignmentLoadListSummary">총 0명 중 0명 선택</span>
+          </div>
+          <div class="data-table assignment-load-table" id="assignmentLoadTable"></div>
+        </section>
+      </div>
+    </div>
+
+    <div class="app-modal-foot">
+      <button type="button" class="mini-btn modal-close-btn" data-close-assignment-load>닫기</button>
+      <button type="button" class="mini-btn primary modal-submit-btn" id="assignmentLoadSubmit">선택 데이터 불러오기</button>
+    </div>
+  </div>
+</div>
+
+<div class="app-modal hidden" id="assignmentCancelConfirmModal" aria-hidden="true">
+  <div class="app-modal-backdrop" data-close-assignment-cancel-confirm></div>
+  <div
+    class="app-modal-dialog confirm-modal-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="assignmentCancelConfirmTitle"
+  >
+    <div class="app-modal-head">
+      <div class="modal-title-row">
+        <h2 id="assignmentCancelConfirmTitle">분배 취소</h2>
+      </div>
+    </div>
+
+    <div class="app-modal-body confirm-modal-body">
+      <p class="confirm-message">
+        분배 취소 시 저장된 평가 내용이 함께 삭제됩니다.<br />
+        그래도 진행하시겠습니까?
+      </p>
+    </div>
+
+    <div class="app-modal-foot confirm-modal-foot">
+      <button type="button" class="mini-btn modal-close-btn" data-close-assignment-cancel-confirm>아니오</button>
+      <button type="button" class="mini-btn primary modal-submit-btn" id="assignmentCancelConfirmSubmit">예</button>
+    </div>
+  </div>
+</div>
+
+<div class="app-modal hidden" id="statusDetailModal" aria-hidden="true">
+  <div class="app-modal-backdrop" data-close-status-detail></div>
+  <div class="app-modal-dialog status-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="statusDetailTitle">
+    <div class="app-modal-head">
+      <div class="modal-head-row">
+        <div class="modal-title-row">
+          <h2 id="statusDetailTitle">상세 목록</h2>
+          <p id="statusDetailDescription">선택한 항목의 상세 데이터를 확인합니다.</p>
+        </div>
+        <div class="modal-head-actions">
+          <button type="button" class="mini-btn subtle hidden" id="statusDetailPreviewButton">평가위원 화면 보기</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-modal-body status-detail-body">
+      <div class="status-detail-summary" id="statusDetailSummary"></div>
+      <div class="data-table status-detail-grid" id="statusDetailGrid"></div>
+    </div>
+
+    <div class="app-modal-foot">
+      <button type="button" class="mini-btn modal-submit-btn primary" data-close-status-detail>닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="app-modal hidden" id="messageCenterModal" aria-hidden="true">
+  <div class="app-modal-backdrop" data-close-message-center></div>
+  <div class="app-modal-dialog message-center-dialog" role="dialog" aria-modal="true" aria-labelledby="messageCenterTitle">
+    <div class="app-modal-head">
+      <div class="modal-head-row">
+        <div class="modal-title-row">
+          <h2 id="messageCenterTitle">평가위원 메시지 센터</h2>
+          <p>개별 평가위원 또는 전체 평가위원에게 운영 메시지를 전달하고 답장을 확인합니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-modal-body message-center-body">
+      <div class="message-center-shell">
+        <aside class="message-center-sidebar">
+          <div class="status-detail-summary message-center-summary" id="messageCenterSummary"></div>
+          <div class="message-thread-list" id="messageCenterThreadList"></div>
+        </aside>
+
+        <section class="message-center-main">
+          <div class="message-thread-header">
+            <div>
+              <h3 id="messageCenterThreadTitle">대화 상대를 선택해 주세요.</h3>
+              <p id="messageCenterThreadDescription">평가위원별 대화 이력과 읽지 않은 메시지를 확인할 수 있습니다.</p>
+            </div>
+            <div class="inline-actions" id="messageCenterThreadMeta"></div>
+          </div>
+
+          <div class="message-feed" id="messageCenterFeed"></div>
+
+          <form class="message-composer" id="messageCenterForm">
+            <div class="message-form-grid">
+              <label class="message-field">
+                <span>발송 대상</span>
+                <select id="messageRecipientSelect" name="recipient"></select>
+              </label>
+              <label class="message-field">
+                <span>지원자 지정</span>
+                <select id="messageApplicantSelect" name="applicant"></select>
+              </label>
+            </div>
+            <label class="message-field">
+              <span>메시지 내용</span>
+              <textarea
+                id="messageComposerInput"
+                name="content"
+                rows="5"
+                placeholder="평가 진행 상황, 지원자 확인 요청, 마감 안내 등을 입력하세요."
+              ></textarea>
+            </label>
+            <div class="message-composer-foot">
+              <span class="message-composer-status" id="messageComposerStatus">지원자를 지정하면 메시지 상단에 지원자 정보가 함께 표시됩니다.</span>
+              <div class="inline-actions">
+                <button type="button" class="mini-btn" id="messageComposerReset">초기화</button>
+                <button type="submit" class="mini-btn primary" id="messageComposerSubmit">메시지 보내기</button>
+              </div>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+
+    <div class="app-modal-foot">
+      <button type="button" class="mini-btn modal-submit-btn primary" data-close-message-center>닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="app-modal hidden" id="immigrationDetailModal" aria-hidden="true">
+  <div class="app-modal-backdrop" data-close-immigration-detail></div>
+  <div class="app-modal-dialog detail-modal-dialog immigration-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="immigrationDetailTitle">
+    <div class="app-modal-head">
+      <div class="modal-title-row">
+        <h2 id="immigrationDetailTitle">출입국 상세 정보</h2>
+        <p id="immigrationDetailDescription">출입국 상세 정보를 확인하고 수정할 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="app-modal-body immigration-detail-body">
+      <div class="review-linked-shell">
+        <div class="review-preview-shell">
+          <div class="review-actions">
+            <h4>제출 PDF</h4>
+            <span class="review-note" id="immigrationDetailPdfNote">제출 문서를 PDF로 확인합니다.</span>
+          </div>
+          <iframe
+            class="review-pdf-viewer"
+            id="immigrationDetailPdfViewer"
+            src="about:blank"
+            title="출입국 제출 PDF"
+          ></iframe>
+        </div>
+
+        <div class="review-edit-shell">
+          <div class="review-actions">
+            <div>
+              <h4>출입국 데이터</h4>
+              <span class="review-note">날짜를 수정한 뒤 저장하면 해외체류일이 다시 계산됩니다.</span>
+            </div>
+            <div class="inline-actions">
+              <button type="button" class="mini-btn" id="immigrationDetailReset">취소</button>
+              <button type="button" class="mini-btn primary" id="immigrationDetailSave">저장</button>
+            </div>
+          </div>
+          <div class="data-table review-edit-table table-index-center table-tools-disabled" id="immigrationDetailEditTable"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-modal-foot">
+      <button type="button" class="mini-btn modal-submit-btn primary detail-close-btn" data-close-immigration-detail>닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="app-modal hidden" id="applicantDetailModal" aria-hidden="true">
+  <div class="app-modal-backdrop" data-close-applicant-detail></div>
+  <div class="app-modal-dialog applicant-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="applicantDetailTitle">
+    <div class="app-modal-head">
+      <div class="modal-title-row">
+        <h2 id="applicantDetailTitle">수험번호 / 성명 상세 정보</h2>
+        <p id="applicantDetailDescription">지원자 상세 정보를 확인하고 수정할 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="app-modal-body applicant-detail-body">
+      <div class="applicant-detail-sections">
+        <section class="applicant-detail-section" data-applicant-card="basic">
+          <div class="applicant-detail-section-head">
+            <h3>기본 정보</h3>
+            <div class="applicant-detail-section-meta">
+              <span>업로드 파일 기본 컬럼</span>
+              <div class="applicant-detail-card-actions" id="applicantDetailBasicActions"></div>
+            </div>
+          </div>
+          <div class="applicant-detail-field-grid" id="applicantDetailBasicFields"></div>
+        </section>
+        <section class="applicant-detail-section" data-applicant-card="contacts">
+          <div class="applicant-detail-section-head">
+            <h3>연락처</h3>
+            <div class="applicant-detail-section-meta">
+              <span>지원자 및 보호자 연락 정보</span>
+              <div class="applicant-detail-card-actions" id="applicantDetailContactActions"></div>
+            </div>
+          </div>
+          <div class="applicant-detail-field-grid" id="applicantDetailContactFields"></div>
+        </section>
+        <section class="applicant-detail-section applicant-detail-section-wide">
+          <div class="applicant-detail-section-head">
+            <h3>재학 이력</h3>
+            <span>학교별 재학기간과 이수학기</span>
+          </div>
+          <div class="applicant-detail-record-list" id="applicantDetailSchoolList"></div>
+        </section>
+        <section class="applicant-detail-section applicant-detail-section-wide">
+          <div class="applicant-detail-section-head">
+            <h3>보호자 / 근무 이력</h3>
+            <span>보호자 구분과 근무처 정보</span>
+          </div>
+          <div class="applicant-detail-record-list" id="applicantDetailGuardianList"></div>
+        </section>
+      </div>
+    </div>
+
+    <div class="app-modal-foot">
+      <button type="button" class="mini-btn modal-submit-btn primary detail-close-btn" data-close-applicant-detail>닫기</button>
+    </div>
+  </div>
+</div>

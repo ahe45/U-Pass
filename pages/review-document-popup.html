@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>지원자 제출서류 보기</title>
+  <link rel="stylesheet" href="../src/styles/app.css" />
+</head>
+<body class="review-page-body review-document-popup-body">
+  <main class="review-page-shell review-document-popup-shell">
+    <article class="surface-card review-document-popup-card">
+      <div class="surface-body review-document-popup-body-shell">
+        <div class="review-document-popup-toolbar">
+          <div class="assignment-stage-tabs review-document-tabs" id="reviewDocumentPopupTabs"></div>
+          <div class="review-document-popup-toolbar-meta" id="reviewDocumentPopupMeta"></div>
+        </div>
+        <iframe class="review-pdf-viewer review-document-viewer review-document-popup-viewer" id="reviewDocumentPopupViewer" title="제출서류 PDF 뷰어"></iframe>
+      </div>
+    </article>
+  </main>
+
+  <script src="../src/scripts/review-document-popup.js"></script>
+</body>
+</html>

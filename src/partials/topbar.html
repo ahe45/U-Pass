@@ -1,0 +1,27 @@
+<header class="app-topbar">
+  <div class="topbar-title-row">
+    <button type="button" class="sidebar-brand topbar-brand" data-route="dashboard" aria-label="대시보드로 이동">
+      <div class="sidebar-brand-mark">UP</div>
+      <div class="sidebar-brand-copy">
+        <strong>자격평가시스템</strong>
+        <span>관리자 운영 콘솔 프로토타입</span>
+      </div>
+    </button>
+  </div>
+  <div class="topbar-actions">
+    <button
+      type="button"
+      class="mini-btn topbar-icon-btn"
+      id="messageCenterOpenButton"
+      aria-label="평가위원 메시지 센터 열기"
+    >
+      <span class="topbar-message-icon" aria-hidden="true"></span>
+      <span class="topbar-message-count hidden" id="messageCenterUnreadCount">0</span>
+    </button>
+    <div class="topbar-user">
+      <span data-session-user-role>관리자</span>
+      <strong data-session-user-name>-</strong>
+    </div>
+    <button type="button" class="mini-btn topbar-logout-btn" data-logout>로그아웃</button>
+  </div>
+</header>

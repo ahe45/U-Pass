@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>자격평가 관리자 프로토타입</title>
+  <link rel="stylesheet" href="./src/styles/app.css" />
+</head>
+<body data-auth-role="admin">
+  <div class="app-shell">
+    <div class="boot-placeholder boot-topbar" data-partial-mount="topbar">
+      <div class="boot-panel">
+        <strong>헤더 로딩 중</strong>
+        <span>현재 화면 정보를 준비하고 있습니다.</span>
+      </div>
+    </div>
+
+    <div class="app-body-shell">
+      <div class="boot-placeholder boot-sidebar" data-partial-mount="sidebar">
+        <div class="boot-panel">
+          <strong>메뉴 로딩 중</strong>
+          <span>운영 콘솔 탐색 구조를 불러오고 있습니다.</span>
+        </div>
+      </div>
+
+      <main class="app-main">
+        <div class="app-content">
+          <div class="boot-placeholder boot-content" data-partial-mount="screens">
+            <article class="surface-card boot-card">
+              <div class="surface-head">
+                <div>
+                  <h3>화면 로딩 중</h3>
+                  <p>분리된 화면 템플릿을 불러오는 중입니다.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div data-partial-mount="modals"></div>
+
+  <noscript>
+    <main class="app-main">
+      <div class="app-content">
+        <article class="surface-card">
+          <div class="surface-head">
+            <div>
+              <h3>스크립트가 필요합니다</h3>
+              <p>이 화면은 JavaScript 로 partial HTML을 조립합니다. 브라우저 스크립트를 활성화해 주세요.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+  </noscript>
+
+  <script src="./src/scripts/data.js"></script>
+  <script src="./src/scripts/app-state.js"></script>
+  <script src="./src/scripts/messaging.js"></script>
+  <script src="./src/scripts/auth.js"></script>
+  <script src="./src/scripts/app.js"></script>
+  <script src="./src/scripts/bootstrap.js"></script>
+</body>
+</html>

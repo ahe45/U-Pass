@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>심사화면 미리보기</title>
+  <link rel="stylesheet" href="../src/styles/builder.css" />
+</head>
+<body class="preview-window-body">
+  <main class="preview-window-shell">
+    <div class="preview-frame">
+      <div class="preview-topbar">
+        <div class="preview-title" id="previewWindowTitle">심사화면 미리보기</div>
+        <div class="preview-meta">
+          <div class="meta-pill">수험생 목록 + 상단 요약정보 반영</div>
+          <div class="meta-pill">연동 데이터 포함</div>
+          <div class="meta-pill">실제 심사화면 형태</div>
+        </div>
+      </div>
+      <div class="preview-body">
+        <div class="candidate-panel">
+          <div class="candidate-box">
+            <strong>평가 목록</strong>
+            <div class="table-preview">
+              <table class="grid-table" id="previewCandidateGrid"></table>
+            </div>
+          </div>
+        </div>
+        <div class="work-panel">
+          <div class="summary-strip" id="previewSummaryStrip"></div>
+          <div class="preview-tabs" id="previewTabs"></div>
+          <div id="previewContent"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../src/scripts/builder-preview.js"></script>
+</body>
+</html>
